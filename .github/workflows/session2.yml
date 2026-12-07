@@ -17,6 +17,6 @@ jobs:
       runs-on: ubuntu-latest
       steps:
         - name: This is demo pipeline
-          run: echo "checking $APP_NAME
+          run: echo "checking $APP_NAME"
         
         
