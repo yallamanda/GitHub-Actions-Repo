@@ -4,7 +4,7 @@ on: push
 permissions: #It means to provide the access to host to run pipeline like read and write
     contents: read
 env:
-    APP_NAME: sample_app  # This is global levele env vars
+    APP_NAME: Global_Level  # This is global levele env vars
 concurrency: # If a pipeline is already running, cancel the previous pipeline execution and start the latest pipeline.
   group: ci-{{github-ref}}
   cancel-in-progress: true
@@ -12,8 +12,8 @@ concurrency: # If a pipeline is already running, cancel the previous pipeline ex
 jobs:
   sample-ci-pipeline:
       
-      env:
-        APP_NAME: job-level  # This is job level env vars
+     # env:
+      #  APP_NAME: job-level  # This is job level env vars
       runs-on: ubuntu-latest
       steps:
         - name: This is demo pipeline
