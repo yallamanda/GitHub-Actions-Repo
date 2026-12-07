@@ -7,6 +7,6 @@ jobs:
    steps:
      - name: show events and branch
        run: |
-         echo "Event: ${{ github.event_name }}"
-         echo "Branch: ${{ github.ref_name }}"
-         echo "Actor: ${{ github.actor }}"
+         echo "Event: ${{ github.event_name }}" # This output is push event
+         echo "Branch: ${{ github.ref_name }}"  # This output is main branch
+         echo "Actor: ${{ github.actor }}"      # This output is yallamanda owner
