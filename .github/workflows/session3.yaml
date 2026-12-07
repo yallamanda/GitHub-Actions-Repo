@@ -23,7 +23,7 @@ jobs:
     steps:
       - name: Display Github and context
         run: |
-          echo: "Repository: ${{ github.repository}}"
+          echo "Repository: ${{ github.repository}}"
           echo "Branch: ${{github.ref_name}}"
           echo "APP: $APP_NAME"
   
