@@ -10,3 +10,8 @@ jobs:
          echo "Event: ${{ github.event_name }}" # This output is push event
          echo "Branch: ${{ github.ref_name }}"  # This output is main branch
          echo "Actor: ${{ github.actor }}"      # This output is yallamanda owner
+
+      # Use IF Condition
+     - name: Runs only on main
+       if: ${{ github.ref == 'ref/heads/main'}}
+       run: echo "main branch detected"
