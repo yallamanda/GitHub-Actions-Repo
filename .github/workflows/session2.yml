@@ -1,6 +1,17 @@
 #This is sample pipeline
 name: Sample CI
-on: push
+on:
+ workflow_dispatch: 
+   inputs:
+     deployment_target:
+      description: "Choose a demo target"
+      required: true
+      type: choice
+      options:
+        - stage
+        - dev
+        - uat
+        - prod
 permissions: #It means to provide the access to host to run pipeline like read and write
     contents: read
 env:
