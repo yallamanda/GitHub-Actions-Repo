@@ -57,3 +57,25 @@ jobs:
           else
             echo "APP_TOKEN is not configured"
           fi
+  #Steps needs matrix runners
+  prepare:
+    runs-on: ubuntu-22.04
+    outputs:
+      label: ${{ steps.meta.outputs.label}}
+    steps:
+      - name: create output
+        id: meta
+        run: echo "label=build-${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+  test:
+   needs: prepare
+   runs-on: ubuntu-22.04
+   strategy:
+     matrix:
+       python-version: ['3.10','3.11','3.12']
+   steps:
+     - name: Display context values
+       run: |
+        echo "Runner OS is: ${{ runner.os}}"
+        echo "Build label is: ${{ needs.prepare.outputs.label}}"
+        echo "Python version is: ${{ matrix.python-version}}
+     
