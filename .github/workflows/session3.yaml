@@ -1,47 +1,59 @@
-#EXPRESSIONS
+
+# EXPRESSIONS AND CONTEXTS
+
 name: expressions-demo
-on: push
+
+on:
+  push:
+    branches:
+      - main
+
 env:
   APP_NAME: demo-app
+
 jobs:
+
+  # JOB 1: Expressions Demo
   demo:
-   runs-on: ubuntu-slim
-   steps:
-     - name: show events and branch
-       run: |
-         echo "Event: ${{ github.event_name }}" # This output is push event
-         echo "Branch: ${{ github.ref_name }}"  # This output is main branch
-         echo "Actor: ${{ github.actor }}"      # This output is yallamanda owner
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Show Events and Branch
+        run: |
+          echo "Event: ${{ github.event_name }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Actor: ${{ github.actor }}"
 
       # Use IF Condition
-     - name: Runs only on main
-       if: ${{ github.ref == 'refs/heads/main'}}
-       run: echo "main branch detected"
-#Context
-  context: #Its a job name
+      - name: Runs only on main
+        if: ${{ github.ref == 'refs/heads/main' }}
+        run: echo "Main branch detected"
+
+  # JOB 2: Context Demo
+  context:
     runs-on: ubuntu-22.04
+
     steps:
-      - name: Display Github and context
+      - name: Display GitHub and Context
         run: |
-          echo "Repository: ${{ github.repository}}"
-          echo "Branch: ${{github.ref_name}}"
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch: ${{ github.ref_name }}"
           echo "APP: $APP_NAME"
-      - name: use repo variables
+
+      # Use Repository Variables
+      - name: Use Repo Variables
         env:
-          DEPLOY_REGION: ${{ vars.DEPLOY_REGION}}
-        run: 'echo "Region: $DEPLOY_REGION"'
-      - name: check secret safely
-        env:
-          APP_TOKEN: ${{ secrets.DEMO_API_TOKEN}}
+          DEPLOY_REGION: ${{ vars.DEPLOY_REGION }}
         run: |
-        if [ -n "$API_TOKEN" ]; then
-           echo "API_TOKEN is configured"
-         else
-           echo "API_TOKEN is not configured"
-         fi
-         
-        
-  
+          echo "Region: $DEPLOY_REGION"
 
-
-  
+      # Check Secret Safely
+      - name: Check Secret Safely
+        env:
+          APP_TOKEN: ${{ secrets.DEMO_API_TOKEN }}
+        run: |
+          if [ -n "$APP_TOKEN" ]; then
+            echo "APP_TOKEN is configured"
+          else
+            echo "APP_TOKEN is not configured"
+          fi
